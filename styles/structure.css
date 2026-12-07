@@ -1,0 +1,162 @@
+/*	seletores personalizados:
+	#	= 	id (p/ elemento individual)
+	.	= 	class (p/ vários de elementos)
+	:	= 	pseudo-class (p/ estados especiais, ex.: :hover, :focus)
+	::	= 	pseudo-element (p/ parte específica de um elemento, e.: ::before, ::after, ::first-letter)
+	>	= 	children (elemento interno a outro)
+	--	=	variáveis
+*/
+@charset "UTF-8";
+
+* {	/* seletor universal, todos os elementos da página */
+	box-sizing: border-box;
+	outline: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px dashed rgb(163, 1, 150);
+}
+html, body {
+	border: 0px;
+}
+/*	====== LAYOUT PADRÃO (largura de tela acima de 800px) ======	*/
+.screen {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px; /* coluna 1 (esq): espaço livre, mas sem estourar a largura da tela; coluna 2 (dir): 340px fixos */
+	grid-template-rows: 1fr auto; /* linha 1 (main): cresce conforme o conteúdo; linha 2 (footer): altura automática */
+	grid-template-areas: /* desenho visual da grid */
+		"main	header"
+		"footer	header";
+	min-height: 100vh;
+}
+header {
+	grid-area: header;
+	position: sticky;
+	top: 0;
+	align-self: start;
+	height: 100vh;
+	z-index: 100; /* garante que fique por cima do conteúdo */
+	padding: 60px 30px 20px 18px;
+}
+#header-title h1 {
+	line-height: 2.8rem;
+	}
+#header-menu {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 15px 18px;	
+	margin: 30px 0px 20px 0px;
+	padding: 0px 20px 0px 0px;
+}
+#header-options {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	margin: 50px 0px;
+	}
+main {
+	container-type: inline-size; /* mede a largura (eixo horizonal) do main para gerar o @container */
+	container-name: main-area;
+	grid-area: main;
+	display: grid;
+	grid-template-columns: minmax(0, 750px) minmax(0,1fr); /* coluna 1 (esq): espaço livre, sem obrigá-la a crescer para comportar conteúdos grandes; coluna 2 (dir): 650px fixos */
+	grid-template-rows: auto 1fr;
+	grid-template-areas: /* desenho visual da grid */
+	"main-header main-header" /*. indica espaço vazio na grid*/
+	"main-page main-notes";
+}
+.main-header {
+	grid-area: main-header;
+	/*border-left: 1px solid var(--color-emphasis2);*/
+	padding: 75px 0px 10px 220px;
+}
+.main-page {
+	grid-area: main-page;
+	width: 100%; /* tenta crescer até chegar ao limite */
+	justify-self: center;
+	/*border-top: 1px solid var(--color-emphasis2);
+	border-left: 1px solid var(--color-emphasis2);*/
+	padding: 15px 0px 30px 220px;
+}
+.main-notes {
+	grid-area: main-notes;
+	justify-self: left;
+	max-width: 200px;
+	width: 100%;
+	/*border-top: 1px solid var(--color-emphasis2);*/
+	padding: 15px 30px 30px 20px;
+}
+footer { /* o mesmo em ambos os layouts */
+	text-align: right;
+	padding: 40px 40px 70px 10px;
+}
+/*	====== LAYOUT RESPONSIVO (largura do MAIN menor que 810px) ======	*/
+@container main-area (max-width: 810px) {
+	.main-notes {
+		grid-column: 2;
+		grid-row: 3;
+		justify-self: start;
+		width: 100%;
+		max-width: 100%;
+	}	
+}
+/*	====== LAYOUT RESPONSIVO (largura da TELA menor que 850px) ======	*/
+@media (max-width: 850px) {
+	.screen {
+		grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
+		grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
+		grid-template-areas:
+			"header"
+			"main"
+			"footer";
+	}
+	header {
+		height: auto; /* libera a altura para não cobrir a tela */
+		width: 100%; /*largura total, mas sem risco de estourar*/
+		padding: 10px 20px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto; /*coluna 1, esq, espaço livre, mas impedindo que espaços longos empurrem o layout*/
+		gap: 10px;
+		align-items: end;
+	}
+	#header-title {
+		text-align: right;	
+		grid-column: 1 / -1;
+		margin: 0;
+	}
+	#header-title h1 {
+		margin-bottom: -5px;
+	}
+	#header-menu {
+		grid-column: 1;
+		margin: 0;
+		gap: 5px 11px;
+	}
+	#header-options {
+		grid-column: 2;
+		display: flex;
+		flex-direction: row;
+		justify-content: flex-end;
+		gap: 10px;
+		margin: 0px;
+		margin-left: 10px;
+	}
+	.main-page, .main-header  {
+		padding-right: 40px;
+		padding-left: 30px;
+	}
+	.main-notes {
+		padding-right: 0;
+		padding-left: 35px;
+	}
+	/*	====== LAYOUT RESPONSIVO (largura da TELA menor que 850px E da MAIN menor que 810px) ======	*/
+	@container main-area (max-width: 810px) {
+	.main-header, .main-page, .main-notes {
+		grid-column: 1 / -1;
+		max-width: 600px;
+		width: 100%;
+		justify-self: center;
+		padding: 0 20px 0 20px;
+	}
+	}
+}
