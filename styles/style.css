@@ -10,13 +10,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,100..900;1,100..900&family=Limelight&display=swap'); /* fontes */
 
 :root {	/* raiz da árvore do documento, serve para o arquivo inteiro, variáveis globais */
-	--color-main: #f59656;
-	--color-bkg: #f8e4cd;
-	--color-text: #030202;
-	--color-emphasis: white;
-	--color-emphasis2: #5e463d;
-	--color-a-internal: #f8e4cd;
-	--color-a-external: #f59656;
+	--color-main: #3f3430;
+	--color-bkg: #aaaaaa;
+	--color-text: #161616;
+	--color-emphasis: #e6e6e6;
+	--color-emphasis2: #3f3430;
+	--color-a-internal: #e6e6e6;
+	--color-a-external: #daa17b;
 	
 	--font-p: Arial, Verdana, Helvetica, sans-serif;
 	--font-title: "Limelight", var(--font-p);
@@ -24,66 +24,77 @@
 	--font-notes: Arial, Verdana, Helvetica, sans-serif;
 }
 * {	/* seletor universal, todos os elementos da página */
-	box-sizing: border-box;
-	outline: 0;
-	margin: 0;
-	padding: 0;
 	font: normal 1rem/1.5 var(--font-p);
 }
-.screen { /* tela inteira */
+/* .screen { 		tela inteira
 	background-color: var(--color-bkg);
-}
+} */
 
 /*	============== HEADER ================	*/
 header {
-	box-shadow: 0px 1px 4px #0000004b;	/*desloc. horizontal, desloc. vertical, embaçamento, cor*/
+	box-shadow: 0px 1px 4px #0000004b;	/* desloc. hor., desloc. vert., embaçamento, cor */
 	background-color: var(--color-main);
 }
 #header-title h1 {
 	font: 2.5rem/1.25 var(--font-title);
-	color: var(--color-text);
+	color: var(--color-emphasis);
+}
+#header-title p {
+	color: var(--color-emphasis);
 }
 #header-menu a {
 	font: normal 0.95rem/1 var(--font-a);
 	text-decoration: none;
-	color: var(--color-bkg);
+	color: var(--color-emphasis);
 }
 	#header-menu a:hover {
-	color: var(--color-text);
+	color: var(--color-bkg);
 	}
 .placeholder {
 	width: fit-content;
-	background-color: #f8e4cd;
+	background-color: var(--color-emphasis);
 	padding: 8px 20px;
 	font: bold 1rem var(--font-a);
 }
+	.placeholder:hover {
+		background-color:var(--color-bkg);
+	}
 /*	============== MAIN ================	*/
 main {
-	background-color: white;
+	background-color: var(--color-bkg);
 }
-.main-header h1 {
+.paper {
+	background-color: var(--color-emphasis);
+	box-shadow: 0px 1px 4px #0000004b;
+}
+.paper-header {
+	border-bottom: 1px solid var(--color-emphasis2);
+	background-color: var(--color-emphasis);
+}
+.paper-header h1 {
 	font: bold	1.8rem/1.1 var(--font-p);
 	color: var(--color-main);
 }
-.main-page h2 {
+.paper-page h2 {
 	font: 1.6rem/1.1 var(--font-p);
 	color: var(--color-main);
 }
-.main-notes {
+.paper-notes {
 	text-align: left;
 }
-.main-notes h2 {
+.paper-notes h2 {
 	font: 1.6rem/1.1 var(--font-p);
 	color: var(--color-main);
 }
-.main-notes p {
+.paper-notes p {
 	font: italic 0.9rem var(--font-notes);
 }
-
 /*	============== FOOTER ================	*/
-footer {
-	/*border-top: 2px dotted var(--color-emphasis2)*/
+ footer {
+	border-top: 1px dashed var(--color-emphasis2);
+	background-color: var(--color-bkg);
 }
+
 /*	============== LINKS ================	*/
 #internal {
 	font: 1rem/1 var(--font-a);
@@ -114,5 +125,3 @@ footer {
 	/* #external:active {
 	color: var(--color-a-external);
 	}	*/
-/*	============== FOOTER ================	*/
-
