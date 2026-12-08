@@ -59,7 +59,7 @@ main {
 	container-name: main-area;
 	grid-area: main;
 	display: block;
-	padding: 65px 35px 50px 0px;
+	padding: 65px 0px 50px 70px;
 }
 .paper {	/* controle de posição por variável */
 	--paper-x: 60px;	/* padding padrão dos blocos internos */
@@ -71,7 +71,7 @@ main {
 	"paper-page paper-notes";
 	width: fit-content;
 	margin-left: auto;
-	margin-right: 0;
+	margin-right: auto;
 }
 .paper-header {
 	grid-area: paper-header;
