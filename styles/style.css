@@ -64,6 +64,12 @@ header {
 	.placeholder:hover {
 		background-color:var(--color-bkg);
 	}
+
+@media (max-width: 820px) { /* quando o header vai pro topo */ 
+	#header-title a {
+		font: 1.8rem/1.25 var(--font-title);
+	}
+}
 /*	============== MAIN ================	*/
 main {
 	background-color: var(--color-bkg);

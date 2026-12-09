@@ -12,7 +12,7 @@
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	/*border: 1px dashed rgb(163, 1, 150); /* TEMP */ 
+	border: 1px dashed rgb(163, 1, 150); /* TEMP */ 
 }
 html, body {
 	border: 0px;
@@ -61,7 +61,7 @@ main {
 	display: block;
 	padding: 65px 0px 50px 70px;
 }
-.paper {	/* controle de posição por variável */
+.paper {
 	--paper-x: 60px;	/* padding padrão dos blocos internos */
 	display: grid;
 	grid-template-columns: minmax(480px, 650px) minmax(190px, 230px);
@@ -78,11 +78,18 @@ main {
 	position: sticky;
 	top: 0;
 	z-index: 10;
-	padding: 55px var(--paper-x) 20px var(--paper-x);
+	padding: 30px var(--paper-x) 15px var(--paper-x);
+}
+#paper-header-info {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0px 30px;
+	padding-top: 5px;
+	font-size: 0.9rem;
 }
 .paper-page {
 	grid-area: paper-page;
-	padding: 30px 40px 50px var(--paper-x);
+	padding: 25px 40px 70px var(--paper-x);
 }
 .paper-notes {
 	grid-area: paper-notes;
@@ -110,7 +117,7 @@ footer { /* o mesmo em ambos os layouts */
 	text-align: right;
 	padding: 30px 40px 70px 10px;
 }
-/*	====== LAYOUT RESPONSIVO (header sobre se a TELA é menor que 820px) ======	*/
+/*	====== LAYOUT RESPONSIVO (header sobe se a TELA é menor que 820px) ======	*/
 @media (max-width: 820px) {
 	.screen {
 		grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
@@ -123,41 +130,44 @@ footer { /* o mesmo em ambos os layouts */
 	header {
 		position: static; /* cancela o sticky */ 
 		height: auto; /* libera a altura para não cobrir a tela */
-		width: 100%; /* largura total, mas sem risco de estourar */
-		padding: 10px 20px;
+		padding: 12px 16px;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto; /* coluna 1, esq, espaço livre, mas impedindo que espaços longos empurrem o layout */
-		gap: 10px;
-		align-items: end;
+		grid-template-columns: minmax(0, 1.3fr) minmax(min-content, 1fr); /* coluna 1, esq, espaço livre, mas impedindo que espaços longos empurrem o layout */
+		gap: 6px 16px;
+		align-items: start;
 	}
 	#header-title {
+		grid-column: 2; /* h1 na coluna da direita */
+		grid-row: 1 / span 2; /*h1 e descrição ocupam a altura das duas linhas*/
 		text-align: right;	
-		grid-column: 1 / -1;
-		margin: 0;
+		min-width: 0; /* destrava a coluna pro título quebrar */
 	}
 	#header-title h1 {
-		margin-bottom: -5px;
+		margin: 0;
 	}
 	#header-menu {
 		grid-column: 1;
+		grid-row: 1;
 		margin: 0;
+		padding: 0;
 		gap: 5px 11px;
 	}
 	#header-options {
-		grid-column: 2;
+		grid-column: 1;
+		grid-row: 2;
 		flex-direction: row;
-		justify-content: flex-end;
-		gap: 10px;
-		margin: 0px 0px 0px 10px;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 0;
 	}
 	main {
-		padding: 32px 20px 50px 20px;
+		padding: 24px 12px 40px 12px;
 	}
 }
 /*	====== LAYOUT RESPONSIVO (largura do MAIN menor que 670px [min. paper-page {480px} + min. paper-notes {190px})] ======	*/
 @container main-area (max-width: 670px) {
 	.paper, .paper:has(.paper-notes:empty) {
-		--paper-x: 52px; /* reduz o recuo lateral de todos os blocos */
+		--paper-x: 24px; /* reduz o recuo lateral de todos os blocos */
 		width: 100%;
 		max-width: 650px;
 		margin-inline: auto; /* centraliza a folha mesmo com flex-end */
