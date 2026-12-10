@@ -12,7 +12,7 @@
 	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	border: 1px dashed rgb(163, 1, 150); /* TEMP */ 
+	/* border: 1px dashed rgb(163, 1, 150); /* TEMP */ 
 }
 html, body {
 	border: 0px;
@@ -160,7 +160,7 @@ footer { /* o mesmo em ambos os layouts */
 		margin: 0;
 	}
 	main {
-		padding: 24px 12px 40px 12px;
+		padding: 24px 12px 40px 12px; 
 	}
 }
 /*	====== LAYOUT RESPONSIVO (largura do MAIN menor que 670px [min. paper-page {480px} + min. paper-notes {190px})] ======	*/
