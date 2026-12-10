@@ -3,15 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="id do blog/favicon.ico">
-    <title>outra caderneta | sobre</title>
-    <link rel="stylesheet" href="style.css">
+	<link rel="shortcut icon" href="images/favicon.ico">
+    <title>sobre esta outra caderneta</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/structure.css">
 </head>
 
 <body>
-    <h1>sobre <en>esta caderneta</en></h1>
-    <p>Esta página fala sobre o blog e sobre o autor.</p>
-    <br>
-    <a href="index.html" rel="prev"><strong>voltar</strong></a>
+    <div class="screen"> <!-- para criar a CSSgrid e organizar os blocos -->
+		<header>
+			<div id="header-title">
+			<h1><a href="index.html">outra caderneta</a></h1>
+			<p><em>por clélio de melo</em></p>
+			</div>
+			
+			<nav id="header-menu">
+			<a href="sobre.html" rel="author">sobre</a>
+			<a href="template-post.html" rel="next">ensaios</a>
+			<a href="template-post.html" rel="next">poesia</a>
+			<a href="template-post.html" rel="next">ficção</a>
+			<a hidden href="template-post.html" rel="next">desenhos</a> <!-- escondido por enquanto -->
+			<a href="template-post.html" rel="next">blog</a>
+			</nav>
+			
+			<div id="header-options">
+				<p class="placeholder">pesquisa</p>
+				<p class="placeholder">tags</p>
+				<p class="placeholder">assinar</p>
+			</div>
+		</header>
+		
+		<main>
+			<div class="paper">
+				<div class="paper-header">
+					<section>
+						<h1>sobre esta caderneta</h1>
+					</section>
+					<section id="paper-header-info">
+						<p><strong>página</strong></p>
+						<p>(data de criação)</p>
+						<p>(última modificação)</p>
+						<p>(visualizar modificações)</p>
+
+					</section>
+				</div>
+				<div class="paper-page">
+					<section>
+						<p>
+						um hábito antigo que mantenho até hoje é levar uma cadernetinha comigo a todo lugar, pra registrar ideias ou rabiscar qualquer coisa. este espaço é minha tentativa de expandir essa caderneta publicamente.	
+						</p>
+						<p>
+						<a class="internal" rel="bookmark"  href="template-post.html"> bobagens postadas em ordem cronológica</a> e <a class="internal" rel="bookmark" href="template-post.html">poemas soltos</a> ou <a class="internal" rel="bookmark" href="template-post.html">brincadeiras ficcionais</a> de vez em quando, a ideia é publicar aqui <a class="internal" rel="bookmark" href="template-post.html">ensaios</a> — no sentido mais solto do termo — sobre literatura, escrita, rpg e outros interesses que me forem surgindo —, tentando seguir a lógica de um <a class="external" rel="external" target="_blank" href="https://manualdousuario.net/jardim-digital/">jardim digital</a>: em vez de pensar sozinho e publicar o texto já pronto, "cultivar" as ideias em público, atualizando o texto à medida que elas se desenvolvem. aceitar a imperfeição e expor o processo.
+						</p>
+						<p>
+						tanto quanto possível, as postagens também estarão conectadas por hiperlinks — identificados <span class="internal">assim, se internos,</span> ou <span class="external">assim, se externos</span> — e trarão indicações de referências.
+						</p>
+						<p>por enquanto, a ideia é essa.</p>
+					</section>
+					
+					<aside id="author">
+						<div>
+							<p>
+							<strong>Clélio de Melo </strong>
+							<br>cleliodm@hotmail.com
+							</p>
+							<p>
+							vivo em Belo Horizonte/MG<br>
+							me formei em Letras em 2015<br>
+							trabalho com redação e revisão textual
+							</p>
+						</div>
+						<img width="250" height="250" src="images/perfil01.png" alt="foto de clélio de melo: um homem branco, de cabelo castanho curto e meio bagunçado, óculos retangulares e barba preta, vestindo uma camisa azul-marinho sobre um fundo claro.">
+					</aside>
+				</div>
+				<div class="paper-notes"></div>
+			</div>
+		</main>
+		
+		<footer>
+		<p><strong>aqui vem o rodapé</strong></p>
+		<p><em>blog criado por clélio de melo, na ignorância e na raça.</em></p>
+		</footer>
+	</div>	
 </body>
 </html>
