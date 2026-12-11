@@ -3,33 +3,40 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=devide-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="images/favicon.ico">
+	<link rel="shortcut icon" href="../images/favicon.ico">
 	<title>template de post | outra caderneta</title>
-	<link rel="stylesheet" href="styles/style.css">
-	<link rel="stylesheet" href="styles/structure.css">
+	<link rel="stylesheet" href="../styles/style.css">
+	<link rel="stylesheet" href="../styles/structure.css">
 </head>
 
 <body>
-	<div class="screen"> <!-- para criar a CSSgrid e organizar os blocos -->
+	<div class="frame"> <!-- para criar a CSSgrid e organizar os blocos -->
 		<header>
 			<div id="header-title">
-			<h1><a href="index.html">outra caderneta</a></h1>
+			<h1><a href="../index.html">outra caderneta</a></h1>
 			<p><em>por clélio de melo</em></p>
 			</div>
 			
-			<nav id="header-menu">
-			<a href="sobre.html" rel="author">sobre</a>
-			<a href="template-post.html" rel="next">ensaios</a>
-			<a href="template-post.html" rel="next">poesia</a>
-			<a href="template-post.html" rel="next">ficção</a>
-			<a hidden href="template-post.html" rel="next">desenhos</a> <!-- escondido por enquanto -->
-			<a href="template-post.html" rel="next">blog</a>
+			<nav id="header-menu" aria-label="menu principal">
+				<a href="sobre.html" rel="author">sobre</a>
+				<a href="template-post.html">ensaios</a>
+				<a href="template-post.html">poesia</a>
+				<a href="template-post.html">ficção</a>
+				<a href="template-post.html">blog</a>
+				<a href="blogroll.html">blogroll</a>
 			</nav>
 			
 			<div id="header-options">
-				<p class="placeholder">pesquisa</p>
-				<p class="placeholder">tags</p>
-				<p class="placeholder">assinar</p>
+				<form id="fsearch" action="#" method="get" role= "search" autocomplete="off">
+					<input class="field" type="search" name="buscar" size="13">
+					<button type="submit">pesquisar</button>
+					</p>
+				</form>
+				<p class="placeholder">por tags v</p>
+				<form id="fsubscribe" action="#" method="post" autocomplete="off">
+					<input class="field" type="email" name="email" placeholder="receba por e-mail!" required size="15">
+					<button type="submit">assinar</button>
+				</form>
 			</div>
 		</header>
 		
@@ -44,7 +51,6 @@
 						<p>(data de criação)</p>
 						<p>(última modificação)</p>
 						<p>(visualizar modificações)</p>
-
 					</section>
 				</div>
 				<div class="paper-page">
