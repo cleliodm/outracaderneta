@@ -18,7 +18,7 @@ html, body {
 	border: 0px;
 }
 /*	====== LAYOUT PADRÃO (largura de tela acima de 820px) ======	*/
-.screen {
+.frame {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 300px; /* coluna 1 (esq): espaço livre, mas sem estourar a largura da tela; coluna 2 (dir): 300px fixos */
 	grid-template-rows: 1fr auto; /* linha 1 (main): cresce conforme o conteúdo; linha 2 (footer): altura automática */
@@ -50,10 +50,12 @@ header {
 #header-options {
 	display: flex;
 	flex-direction: column;
-	gap: 40px;
-	margin: 50px 0px;
-	}
-
+	margin: 45px 0px;
+	gap: 15px;
+}
+#fsubscribe {
+	margin-top: 60px;
+}
 main {
 	container-type: inline-size; /* mede a largura (eixo horizonal) do main para gerar o @container depois */
 	container-name: main-area;
@@ -70,6 +72,7 @@ main {
 	"paper-header paper-header" 
 	"paper-page paper-notes";
 	width: fit-content;
+	min-height: 650px;
 	margin: auto;
 }
 .paper-header {
@@ -118,7 +121,7 @@ footer { /* o mesmo em ambos os layouts */
 }
 /*	====== LAYOUT RESPONSIVO (header sobe se a TELA é menor que 820px) ======	*/
 @media (max-width: 820px) {
-	.screen {
+	.frame {
 		grid-template-columns: minmax(0, 1fr);	/* apenas 1 coluna, ocupando 100%, blindada contra estouro */
 		grid-template-rows: auto 1fr auto;	/* header, depois main, depois footer */
 		grid-template-areas:
