@@ -185,5 +185,5 @@ a[rel~="external"] {
 	padding-left: 1.4rem;
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(200px,1fr));	/* duas colunas, mas viram uma se a largura for menor que 200px */
-	gap: 0.5rem 2rem;
+	gap: 0.5rem 4rem;
 }
